@@ -1,7 +1,7 @@
 [project]
 name = "ducklake-ui"
 version = "0.1.0"
-description = "A ducklake-ui project generated with genproj"
+description = "Read-only DuckDB UI over the microprice DuckLake catalog on ryzen"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

@@ -1,6 +1,23 @@
 # ducklake-ui
 
-A ducklake-ui project generated with genproj
+Read-only **DuckDB UI** over the `microprice` DuckLake catalog on ryzen.
+
+`serve_ui.py` brings up DuckDB's built-in `ui` extension against the DuckLake
+catalog alias `microlake` — SQLite metadata at
+`/srv/appdata/ducklake/catalog/microprice.sqlite`, parquet data under
+`/srv/appdata/ducklake/data-sqlite/` (both bind-mounted read-only). The UI
+listens on `[::1]:8421` and an origin-rewriting proxy on `[::1]:8422`;
+`tailscale serve --https=8445` fronts the proxy and injects the
+`Tailscale-User-Login` header the proxy requires (it answers 403 without it).
+
+The image is `python:3.12-slim` + DuckDB 1.5.6 (pinned in `pyproject.toml`;
+DuckLake needs DuckDB >= 1.5.2) with the `ducklake`, `sqlite_scanner` and `ui`
+extensions baked in at build time so a fresh container never reaches
+extensions.duckdb.org on first start. `network_mode: host` is required: both
+listeners are IPv6 loopback, which a bridge port map cannot reach.
+
+Deployment: `/srv/docker/ducklake/compose.yaml` (see `deploy/README.md`).
+URL: https://ryzen.tail86fd19.ts.net:8445/ — migrated from the Mac Studio 2026-12-25.
 
 ## Capabilities
 

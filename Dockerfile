@@ -36,5 +36,10 @@ COPY --from=build /opt/venv /opt/venv
 COPY . .
 EXPOSE 8421
 
+# Bake the DuckDB extensions into the image so a fresh container never has to
+# reach extensions.duckdb.org on first start. duckdb==1.5.6 is pinned in
+# pyproject.toml because the microprice DuckLake catalog was written with it
+# (DuckLake needs DuckDB >= 1.5.2).
+RUN python -c "import duckdb; con = duckdb.connect(); [con.execute('INSTALL ' + e) for e in ('ducklake', 'sqlite_scanner', 'ui')]"
 
 CMD ["python","/app/serve_ui.py"]
