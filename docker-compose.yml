@@ -25,3 +25,6 @@ services:
       DUCKLAKE_UI_PROXY_PORT: ${DUCKLAKE_UI_PROXY_PORT:-8422}
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
+      # scope=nick (policy 2026-11-07): this is our own build, so it belongs to
+      # the 60s scoped Watchtower. The unscoped nightly one leaves it alone.
+      - "com.centurylinklabs.watchtower.scope=nick"
